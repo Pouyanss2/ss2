@@ -619,10 +619,15 @@ private fun NavigationButtons(
         }
     }
     if (showSkip && onSkip != null) {
-        TextButton(onClick = onSkip, modifier = Modifier.align(Alignment.End)) {
-            Text("رد کردن این مرحله", color = Muted)
-            Spacer(Modifier.width(4.dp))
-            Icon(Icons.Default.SkipNext, null, tint = Muted)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            TextButton(onClick = onSkip) {
+                Text("رد کردن این مرحله", color = Muted)
+                Spacer(Modifier.width(4.dp))
+                Icon(Icons.Default.SkipNext, null, tint = Muted)
+            }
         }
     }
 }
